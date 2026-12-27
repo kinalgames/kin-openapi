@@ -13,7 +13,11 @@ import (
 
 func TestCallbackRef_Extensions(t *testing.T) {
 	data := []byte(`{"$ref":"#/components/schemas/Pet","something":"integer","x-order":1}`)
-	expectMarshalJson := []byte(`{"$ref":"#/components/schemas/Pet","x-order":1}`)
+	// Marshaling is a round trip. `something` is not an extension and Validate
+	// ignores it below, but it is still written back out: a document that comes
+	// back missing a field it was written with means something different, and
+	// nothing would report the change.
+	expectMarshalJson := data
 
 	ref := openapi3.CallbackRef{}
 	err := json.Unmarshal(data, &ref)
@@ -40,7 +44,7 @@ func TestCallbackRef_Extensions(t *testing.T) {
 	// Compare as string to make error message more readable if different
 	outJson, err := ref.MarshalJSON()
 	assert.NoError(t, err)
-	assert.Equal(t, string(outJson), string(expectMarshalJson), "MarshalJSON output is not the same as input data")
+	assert.Equal(t, string(expectMarshalJson), string(outJson), "MarshalJSON output is not the same as input data")
 
 	// non-extension not json lookable
 	_, err = ref.JSONLookup("something")
@@ -59,7 +63,11 @@ func TestCallbackRef_Extensions(t *testing.T) {
 
 func TestExampleRef_Extensions(t *testing.T) {
 	data := []byte(`{"$ref":"#/components/schemas/Pet","something":"integer","x-order":1}`)
-	expectMarshalJson := []byte(`{"$ref":"#/components/schemas/Pet","x-order":1}`)
+	// Marshaling is a round trip. `something` is not an extension and Validate
+	// ignores it below, but it is still written back out: a document that comes
+	// back missing a field it was written with means something different, and
+	// nothing would report the change.
+	expectMarshalJson := data
 
 	ref := openapi3.ExampleRef{}
 	err := json.Unmarshal(data, &ref)
@@ -86,7 +94,7 @@ func TestExampleRef_Extensions(t *testing.T) {
 	// Compare as string to make error message more readable if different
 	outJson, err := ref.MarshalJSON()
 	assert.NoError(t, err)
-	assert.Equal(t, string(outJson), string(expectMarshalJson), "MarshalJSON output is not the same as input data")
+	assert.Equal(t, string(expectMarshalJson), string(outJson), "MarshalJSON output is not the same as input data")
 
 	// non-extension not json lookable
 	_, err = ref.JSONLookup("something")
@@ -105,7 +113,11 @@ func TestExampleRef_Extensions(t *testing.T) {
 
 func TestHeaderRef_Extensions(t *testing.T) {
 	data := []byte(`{"$ref":"#/components/schemas/Pet","something":"integer","x-order":1}`)
-	expectMarshalJson := []byte(`{"$ref":"#/components/schemas/Pet","x-order":1}`)
+	// Marshaling is a round trip. `something` is not an extension and Validate
+	// ignores it below, but it is still written back out: a document that comes
+	// back missing a field it was written with means something different, and
+	// nothing would report the change.
+	expectMarshalJson := data
 
 	ref := openapi3.HeaderRef{}
 	err := json.Unmarshal(data, &ref)
@@ -132,7 +144,7 @@ func TestHeaderRef_Extensions(t *testing.T) {
 	// Compare as string to make error message more readable if different
 	outJson, err := ref.MarshalJSON()
 	assert.NoError(t, err)
-	assert.Equal(t, string(outJson), string(expectMarshalJson), "MarshalJSON output is not the same as input data")
+	assert.Equal(t, string(expectMarshalJson), string(outJson), "MarshalJSON output is not the same as input data")
 
 	// non-extension not json lookable
 	_, err = ref.JSONLookup("something")
@@ -143,7 +155,11 @@ func TestHeaderRef_Extensions(t *testing.T) {
 
 func TestLinkRef_Extensions(t *testing.T) {
 	data := []byte(`{"$ref":"#/components/schemas/Pet","something":"integer","x-order":1}`)
-	expectMarshalJson := []byte(`{"$ref":"#/components/schemas/Pet","x-order":1}`)
+	// Marshaling is a round trip. `something` is not an extension and Validate
+	// ignores it below, but it is still written back out: a document that comes
+	// back missing a field it was written with means something different, and
+	// nothing would report the change.
+	expectMarshalJson := data
 
 	ref := openapi3.LinkRef{}
 	err := json.Unmarshal(data, &ref)
@@ -170,7 +186,7 @@ func TestLinkRef_Extensions(t *testing.T) {
 	// Compare as string to make error message more readable if different
 	outJson, err := ref.MarshalJSON()
 	assert.NoError(t, err)
-	assert.Equal(t, string(outJson), string(expectMarshalJson), "MarshalJSON output is not the same as input data")
+	assert.Equal(t, string(expectMarshalJson), string(outJson), "MarshalJSON output is not the same as input data")
 
 	// non-extension not json lookable
 	_, err = ref.JSONLookup("something")
@@ -189,7 +205,11 @@ func TestLinkRef_Extensions(t *testing.T) {
 
 func TestParameterRef_Extensions(t *testing.T) {
 	data := []byte(`{"$ref":"#/components/schemas/Pet","something":"integer","x-order":1}`)
-	expectMarshalJson := []byte(`{"$ref":"#/components/schemas/Pet","x-order":1}`)
+	// Marshaling is a round trip. `something` is not an extension and Validate
+	// ignores it below, but it is still written back out: a document that comes
+	// back missing a field it was written with means something different, and
+	// nothing would report the change.
+	expectMarshalJson := data
 
 	ref := openapi3.ParameterRef{}
 	err := json.Unmarshal(data, &ref)
@@ -216,7 +236,7 @@ func TestParameterRef_Extensions(t *testing.T) {
 	// Compare as string to make error message more readable if different
 	outJson, err := ref.MarshalJSON()
 	assert.NoError(t, err)
-	assert.Equal(t, string(outJson), string(expectMarshalJson), "MarshalJSON output is not the same as input data")
+	assert.Equal(t, string(expectMarshalJson), string(outJson), "MarshalJSON output is not the same as input data")
 
 	// non-extension not json lookable
 	_, err = ref.JSONLookup("something")
@@ -235,7 +255,11 @@ func TestParameterRef_Extensions(t *testing.T) {
 
 func TestRequestBodyRef_Extensions(t *testing.T) {
 	data := []byte(`{"$ref":"#/components/schemas/Pet","something":"integer","x-order":1}`)
-	expectMarshalJson := []byte(`{"$ref":"#/components/schemas/Pet","x-order":1}`)
+	// Marshaling is a round trip. `something` is not an extension and Validate
+	// ignores it below, but it is still written back out: a document that comes
+	// back missing a field it was written with means something different, and
+	// nothing would report the change.
+	expectMarshalJson := data
 
 	ref := openapi3.RequestBodyRef{}
 	err := json.Unmarshal(data, &ref)
@@ -262,7 +286,7 @@ func TestRequestBodyRef_Extensions(t *testing.T) {
 	// Compare as string to make error message more readable if different
 	outJson, err := ref.MarshalJSON()
 	assert.NoError(t, err)
-	assert.Equal(t, string(outJson), string(expectMarshalJson), "MarshalJSON output is not the same as input data")
+	assert.Equal(t, string(expectMarshalJson), string(outJson), "MarshalJSON output is not the same as input data")
 
 	// non-extension not json lookable
 	_, err = ref.JSONLookup("something")
@@ -281,7 +305,11 @@ func TestRequestBodyRef_Extensions(t *testing.T) {
 
 func TestResponseRef_Extensions(t *testing.T) {
 	data := []byte(`{"$ref":"#/components/schemas/Pet","something":"integer","x-order":1}`)
-	expectMarshalJson := []byte(`{"$ref":"#/components/schemas/Pet","x-order":1}`)
+	// Marshaling is a round trip. `something` is not an extension and Validate
+	// ignores it below, but it is still written back out: a document that comes
+	// back missing a field it was written with means something different, and
+	// nothing would report the change.
+	expectMarshalJson := data
 
 	ref := openapi3.ResponseRef{}
 	err := json.Unmarshal(data, &ref)
@@ -308,7 +336,7 @@ func TestResponseRef_Extensions(t *testing.T) {
 	// Compare as string to make error message more readable if different
 	outJson, err := ref.MarshalJSON()
 	assert.NoError(t, err)
-	assert.Equal(t, string(outJson), string(expectMarshalJson), "MarshalJSON output is not the same as input data")
+	assert.Equal(t, string(expectMarshalJson), string(outJson), "MarshalJSON output is not the same as input data")
 
 	// non-extension not json lookable
 	_, err = ref.JSONLookup("something")
@@ -327,7 +355,11 @@ func TestResponseRef_Extensions(t *testing.T) {
 
 func TestSchemaRef_Extensions(t *testing.T) {
 	data := []byte(`{"$ref":"#/components/schemas/Pet","something":"integer","x-order":1}`)
-	expectMarshalJson := []byte(`{"$ref":"#/components/schemas/Pet","x-order":1}`)
+	// Marshaling is a round trip. `something` is not an extension and Validate
+	// ignores it below, but it is still written back out: a document that comes
+	// back missing a field it was written with means something different, and
+	// nothing would report the change.
+	expectMarshalJson := data
 
 	ref := openapi3.SchemaRef{}
 	err := json.Unmarshal(data, &ref)
@@ -354,7 +386,7 @@ func TestSchemaRef_Extensions(t *testing.T) {
 	// Compare as string to make error message more readable if different
 	outJson, err := ref.MarshalJSON()
 	assert.NoError(t, err)
-	assert.Equal(t, string(outJson), string(expectMarshalJson), "MarshalJSON output is not the same as input data")
+	assert.Equal(t, string(expectMarshalJson), string(outJson), "MarshalJSON output is not the same as input data")
 
 	// non-extension not json lookable
 	_, err = ref.JSONLookup("something")
@@ -373,7 +405,11 @@ func TestSchemaRef_Extensions(t *testing.T) {
 
 func TestSecuritySchemeRef_Extensions(t *testing.T) {
 	data := []byte(`{"$ref":"#/components/schemas/Pet","something":"integer","x-order":1}`)
-	expectMarshalJson := []byte(`{"$ref":"#/components/schemas/Pet","x-order":1}`)
+	// Marshaling is a round trip. `something` is not an extension and Validate
+	// ignores it below, but it is still written back out: a document that comes
+	// back missing a field it was written with means something different, and
+	// nothing would report the change.
+	expectMarshalJson := data
 
 	ref := openapi3.SecuritySchemeRef{}
 	err := json.Unmarshal(data, &ref)
@@ -400,7 +436,7 @@ func TestSecuritySchemeRef_Extensions(t *testing.T) {
 	// Compare as string to make error message more readable if different
 	outJson, err := ref.MarshalJSON()
 	assert.NoError(t, err)
-	assert.Equal(t, string(outJson), string(expectMarshalJson), "MarshalJSON output is not the same as input data")
+	assert.Equal(t, string(expectMarshalJson), string(outJson), "MarshalJSON output is not the same as input data")
 
 	// non-extension not json lookable
 	_, err = ref.JSONLookup("something")
